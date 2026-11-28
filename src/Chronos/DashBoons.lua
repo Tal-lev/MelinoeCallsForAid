@@ -633,8 +633,35 @@ OverwriteTableKeys(TraitRequirements, {
 
 	ChronosZeusSprintBoon = { OneOf = { "ChronosAspect" }, },
 	ChronosHeraSprintBoon = { OneOf = { "ChronosAspect" }, },
-	ChronosPoseidonSprintBoon = { OneOf = { "ChronosPoseidonSprintBoon" }, },
-	ChronosDemeterSprintBoon = { OneOf = { "ChronosDemeterSprintBoon" }, },
-	ChronosApolloSprintBoon = { OneOf = { "ChronosApolloSprintBoon" }, },
-	ChronosHestiaSprintBoon = { OneOf = { "ChronosHestiaSprintBoon" }, },
+	ChronosPoseidonSprintBoon = { OneOf = { "ChronosAspect" }, },
+	ChronosDemeterSprintBoon = { OneOf = { "ChronosAspect" }, },
+	ChronosApolloSprintBoon = { OneOf = { "ChronosAspect" }, },
+	ChronosHestiaSprintBoon = { OneOf = { "ChronosAspect" }, },
 })
+
+--Adding for Duo Requierement
+table.insert(LinkedTraitData.ZeusCoreTraits, "ChronosZeusSprintBoon")
+table.insert(LinkedTraitData.ZeusBoltTraits, "ChronosZeusSprintBoon")
+table.insert(TraitRequirements.SuperSacrificeBoonHera.OneFromEachSet[2], "ChronosZeusSprintBoon")
+table.insert(TraitRequirements.LightningVulnerabilityBoon.OneFromEachSet[2], "ChronosZeusSprintBoon")
+
+table.insert(LinkedTraitData.HeraCoreTraits, "ChronosHeraSprintBoon")
+table.insert(TraitRequirements.AllElementalBoon.OneFromEachSet[1], "ChronosHeraSprintBoon")
+table.insert(TraitRequirements.RaiseDeadBoon.OneFromEachSet[1], "ChronosHeraSprintBoon")
+table.insert(TraitRequirements.SuperSacrificeBoonZeus.OneFromEachSet[1], "ChronosHeraSprintBoon")
+
+table.insert(LinkedTraitData.PoseidonCoreTraits, "ChronosPoseidonSprintBoon")
+table.insert(TraitRequirements.AmplifyConeBoon.OneFromEachSet[2], "ChronosPoseidonSprintBoon")
+--table.insert(TraitRequirements.PoseidonSplashSprintBoon.OneFromEachSet[3], "ChronosPoseidonSprintBoon")
+
+table.insert(LinkedTraitData.DemeterCoreTraits, "ChronosDemeterSprintBoon")
+table.insert(TraitRequirements.MaxHealthDamageBoon.OneFromEachSet[1], "ChronosDemeterSprintBoon")
+
+table.insert(LinkedTraitData.ApolloCoreTraits, "ChronosApolloSprintBoon")
+table.insert(LinkedTraitData.ApolloBlindTraits, "ChronosApolloSprintBoon")
+table.insert(TraitRequirements.DoubleExManaBoon.OneFromEachSet[2], "ChronosApolloSprintBoon")
+table.insert(TraitRequirements.RaiseDeadBoon.OneFromEachSet[2], "ChronosApolloSprintBoon")
+--table.insert(TraitRequirements.PoseidonSplashSprintBoon.OneFromEachSet[3], "ChronosApolloSprintBoon")
+
+table.insert(LinkedTraitData.HestiaCoreTraits, "ChronosHestiaSprintBoon")
+table.insert(TraitRequirements.SteamBoon.OneFromEachSet[2], "ChronosHestiaSprintBoon")

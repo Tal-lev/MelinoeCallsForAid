@@ -157,6 +157,7 @@ sjson.hook(file, function(data)
 	{
         Name = "PlayerNemesisSpecial",
         InheritFrom = "NemesisSpecial",
+		AffectsFriends = false,
         Damage = 50,
         DamageRadius = 460,
         Effects =

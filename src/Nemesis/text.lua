@@ -246,6 +246,27 @@ sjson.hook(file, function(data)
     TextOrder)
 	)
 
+    --Nemesis Dash boons
+    table.insert(data.Texts, sjson.to_object(
+    {
+      Id = "NemesisApolloSprintBoon",
+      InheritFrom = "BaseBoonMultiline",
+      DisplayName = "Blinding Sprint",
+      Description = "Your {$Keywords.Sprint} is faster and inflicts {$Keywords.Blind} on surrounding foes.",
+    },
+    TextOrder)
+	)
+
+     table.insert(data.Texts, sjson.to_object(
+    {
+      Id = "NemesisSprintShieldBoon",
+      InheritFrom = "BaseBoonMultiline",
+      DisplayName = "Turbo Boost",
+      Description = "Your {$Keywords.Sprint} is {#BoldFormatGraft}{$TooltipData.ExtractData.TooltipSpeed}% {#Prev}faster and gives you a barrier that ignores instances of damage.",
+    },
+    TextOrder)
+	)
+
 	--Nemesis Dresses
     table.insert(data.Texts, sjson.to_object(
     {

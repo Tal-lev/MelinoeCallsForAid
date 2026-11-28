@@ -7,6 +7,7 @@ TraitData.PoseidonExCastBoon.GameStateRequirements = TraitData.PoseidonExCastBoo
 TraitData.CastAttachBoon.GameStateRequirements = TraitData.CastAttachBoon.GameStateRequirements or {}
 -- Apollo
 TraitData.ApolloExCastBoon.GameStateRequirements = TraitData.ApolloExCastBoon.GameStateRequirements or {}
+TraitData.ApolloSecondStageCastBoon.GameStateRequirements = TraitData.ApolloSecondStageCastBoon.GameStateRequirements or {}
 -- Aphrodite
 -- Hephaestus
 -- Hestia
@@ -36,6 +37,10 @@ table.insert(TraitData.CastAttachBoon.GameStateRequirements, {
 })
 -- Apollo
 table.insert(TraitData.ApolloExCastBoon.GameStateRequirements, {
+  Path = {"CurrentRun", "Hero", "TraitDictionary"},
+  HasNone = {"ChronosAspect"}
+})
+table.insert(TraitData.ApolloSecondStageCastBoon.GameStateRequirements, {
   Path = {"CurrentRun", "Hero", "TraitDictionary"},
   HasNone = {"ChronosAspect"}
 })

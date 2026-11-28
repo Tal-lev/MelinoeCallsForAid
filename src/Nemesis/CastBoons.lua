@@ -1696,3 +1696,55 @@ OverwriteTableKeys(TraitRequirements, {
 	NemesisOmegaCastVolleyBoon = { OneOf = { "NemesisAspect" }, },
 	NemesisHadesCastProjectileBoon = { OneOf = { "NemesisAspect" }, },
 })
+
+--Adding for Duo Requierement
+table.insert(LinkedTraitData.ZeusCoreTraits, "NemesisZeusCastBoon")
+table.insert(LinkedTraitData.ZeusBoltTraits, "NemesisZeusCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisZeusCastBoon")
+table.insert(TraitRequirements.SuperSacrificeBoonHera.OneFromEachSet[2], "NemesisZeusCastBoon")
+table.insert(TraitRequirements.LightningVulnerabilityBoon.OneFromEachSet[2], "NemesisZeusCastBoon")
+
+table.insert(LinkedTraitData.HeraCoreTraits, "NemesisHeraCastBoon")
+table.insert(LinkedTraitData.HeraLinkTraits, "NemesisHeraCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisHeraCastBoon")
+table.insert(TraitRequirements.AllElementalBoon.OneFromEachSet[1], "NemesisHeraCastBoon")
+table.insert(TraitRequirements.RaiseDeadBoon.OneFromEachSet[1], "NemesisHeraCastBoon")
+table.insert(TraitRequirements.SuperSacrificeBoonZeus.OneFromEachSet[1], "NemesisHeraCastBoon")
+
+table.insert(LinkedTraitData.PoseidonCoreTraits, "NemesisPoseidonCastBoon")
+table.insert(LinkedTraitData.PoseidonKnockbackTraits, "NemesisPoseidonCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisPoseidonCastBoon")
+table.insert(TraitRequirements.LuckyBoon.OneOf, "NemesisPoseidonCastBoon")
+
+table.insert(LinkedTraitData.DemeterCoreTraits, "NemesisDemeterCastBoon")
+table.insert(LinkedTraitData.DemeterRootTraits, "NemesisDemeterCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisDemeterCastBoon")
+OverwriteTableKeys(TraitRequirements.NemesisCastAttachBoon, { OneOf = LinkedTraitData.CastTraits, })
+table.insert(TraitRequirements.InstantRootKill.OneFromEachSet[3], "NemesisCastAttachBoon")
+
+table.insert(LinkedTraitData.ApolloCoreTraits, "NemesisApolloCastBoon")
+table.insert(LinkedTraitData.ApolloBlindTraits, "NemesisApolloCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisApolloCastBoon")
+table.insert(TraitRequirements.DoubleExManaBoon.OneFromEachSet[2], "NemesisApolloCastBoon")
+table.insert(TraitRequirements.RaiseDeadBoon.OneFromEachSet[2], "NemesisApolloCastBoon")
+OverwriteTableKeys(TraitRequirements.NemesisApolloExCastBoon, { OneOf = LinkedTraitData.CastTraits, })
+table.insert(TraitRequirements.DoubleExManaBoon.OneFromEachSet[3], "NemesisApolloExCastBoon")
+
+table.insert(LinkedTraitData.AphroditeCoreTraits, "NemesisAphroditeCastBoon")
+table.insert(LinkedTraitData.AphroditeWeakTraits, "NemesisAphroditeCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisAphroditeCastBoon")
+
+table.insert(LinkedTraitData.HephaestusCoreTraits, "NemesisHephaestusCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisHephaestusCastBoon")
+
+table.insert(LinkedTraitData.HestiaCoreTraits, "NemesisHestiaCastBoon")
+table.insert(LinkedTraitData.HestiaBurnTraits, "NemesisHestiaCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisHestiaCastBoon")
+table.insert(TraitRequirements.SteamBoon.OneFromEachSet[2], "NemesisHestiaCastBoon")
+table.insert(TraitRequirements.BurnSprintBoon.OneFromEachSet[3], "NemesisCastProjectileBoon")
+table.insert(TraitRequirements.SteamBoon.OneFromEachSet[2], "NemesisCastProjectileBoon")
+table.insert(TraitRequirements.FireballRendBoon.OneFromEachSet[2], "NemesisCastProjectileBoon")
+
+table.insert(LinkedTraitData.AresCoreTraits, "NemesisAresCastBoon")
+table.insert(LinkedTraitData.AresSwordTraits, "NemesisAresCastBoon")
+table.insert(LinkedTraitData.CastTraits, "NemesisAresCastBoon")
