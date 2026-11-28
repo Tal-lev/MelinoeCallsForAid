@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-11-28
+
 - Fix: Chronos and Nemesis boons don't count for other boon requirements. 
 - Fix: Nemesis special trigger's Phalanx Shot Deflect.
 - Fix: Blinding Rush and Nitro Boost could prevent Nemesis from dashing over gaps.
@@ -140,7 +142,8 @@ Other fixes and improvements:
 
 - First version of the mod!
 
-[unreleased]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.4...HEAD
+[unreleased]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.5...HEAD
+[1.0.5]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.4...1.0.5
 [1.0.4]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.3...1.0.4
 [1.0.3]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.2...1.0.3
 [1.0.2]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.1...1.0.2
