@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-11-30
+
 - Added a config option to immediately unlock Chronos and Nemesis
 - Restricting Chronos and Nemesis in the Final missions before the True Ending.
 - Fix: On rare cases Its not possible to Salute Chronos or Nemesis in the pre-Run room.
@@ -148,7 +150,8 @@ Other fixes and improvements:
 
 - First version of the mod!
 
-[unreleased]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.5...HEAD
+[unreleased]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.6...HEAD
+[1.0.6]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.5...1.0.6
 [1.0.5]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.4...1.0.5
 [1.0.4]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.3...1.0.4
 [1.0.3]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.2...1.0.3
