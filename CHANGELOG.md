@@ -9,7 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added a config option to immediately unlock Chronos and Nemesis
 - Restricting Chronos and Nemesis in the Final missions before the True Ending.
-- Fix: On rare cases Its not possible to Salute Chronos or Nemesis in the pre-Run room. 
+- Fix: On rare cases Its not possible to Salute Chronos or Nemesis in the pre-Run room.
+- Fix: Chronos Orbit doesn't create projectiles
+- Balance: Rip in time distance 850 -> 750
   
 ## [1.0.5] - 2026-11-28
 
