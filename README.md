@@ -51,6 +51,10 @@ A Hades II mod that adds Chronos and Nemesis as unique playable characters.
 - New Cosmetics
 - New Minor Prophecies
 
+## Config
+
+- AutoUnlockEverything - Immediately unlocks Chronos and Nemesis regardless of the normal conditions. Careful this is irreversible for the save.  
+
 ## Installation
 
 Use r2modman by ebkr from Thunderstore or GitHub.
