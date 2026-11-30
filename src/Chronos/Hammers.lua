@@ -6,15 +6,18 @@ function mod.ChronosTelescopicSwing( weaponData, traitArgs, triggerArgs )
     wait(0.05)
 	for i=1, traitArgs.Projectiles do
         local Angle = 0
+        local newWeapon = ""
         if weaponName == "WeaponAxe" then
             Angle = PlayerAngle + traitArgs.StartingAngle + (traitArgs.AngleDif * (i - 1))
+            newWeapon = "WeaponAxe2"
         else 
             Angle = PlayerAngle - traitArgs.StartingAngle - (traitArgs.AngleDif * (i - 1))
+            newWeapon = "WeaponAxe"
         end
         local FireAtLocationX = startLocation.X + (math.cos(math.rad(Angle)) * traitArgs.Distance)
         local FireAtLocationY = startLocation.Y - (math.sin(math.rad(Angle)) * traitArgs.Distance / 2) 
         local dropLocation = SpawnObstacle({ Name = "InvisibleTarget", LocationX = FireAtLocationX, LocationY = FireAtLocationY  })
-	    local projectileId = CreateProjectileFromUnit({ WeaponName = weaponName, Name = projectileName, Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
+	    local projectileId = CreateProjectileFromUnit({ WeaponName = newWeapon, Name = projectileName, Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
         Destroy({ Id = dropLocation })    
         wait(0.03)
 	end
@@ -90,7 +93,7 @@ OverwriteTableKeys( TraitData, {
 				Projectiles = 10,
 				StartingAngle = 60,
                 AngleDif = -15,
-                Distance = 850,
+                Distance = 750,
 				ReportValues = 
 				{
 					ReportedProjectiles = "Projectiles"
@@ -151,7 +154,7 @@ OverwriteTableKeys( TraitData, {
         },
         OnProjectileCreationFunction = 
         {
-            ValidProjectiles = { "ChronosDashStasis" },
+            ValidProjectiles = { "PlayerChronosDashStasis" },
                 Name = _PLUGIN.guid .. "." .. "ChronosRadialCast",
                 Args = 
                 {

@@ -379,14 +379,14 @@ ModUtil.Path.Wrap("EquipWeaponUpgrade", function(baseFunc, hero, args)
 				return
 			end
 			if GameState.WorldUpgradesAdded.WorldUpgradeStormStop and (not GameState.ReachedTrueEnding ) then
+				thread( InCombatTextArgs, { TargetId = CurrentRun.Hero.ObjectId, Text = "The Task Falls to Melinoë", PreDelay = 0.1, Duration = 3, Cooldown = 10.0 } )
+			else
 				if GameState.WeaponsUnlocked.ChronosAspect then
 					mod.SummonNeoChronos(CurrentRun.Hero)
 				end
 				if GameState.WeaponsUnlocked.NemesisAspect then
 					thread(mod.SummonNemesis, CurrentRun.Hero)
 				end
-			else
-				thread( InCombatTextArgs, { TargetId = CurrentRun.Hero.ObjectId, Text = "The Task Falls to Melinoë", PreDelay = 0.1, Duration = 3, Cooldown = 10.0 } )
 			end
 		end
 	end
