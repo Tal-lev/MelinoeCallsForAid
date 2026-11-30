@@ -41,6 +41,7 @@ function mod.SummonNeoChronos( source, args )
 	end
 
 	local chronos = DeepCopyTable( EnemyData.NPC_Chronos_02 )
+	chronos.SpecialInteractGameStateRequirements = {}
 	chronos.ObjectId = SpawnUnit({ Name = "NPC_Chronos_02", Group = "Standing", DestinationId = destId, OffsetX = -180, OffsetY = -120, })
 	SetupUnit( chronos, CurrentRun, { IgnoreAI = true, IgnoreAssert = true, } )
 	SetUnitProperty({ DestinationId = chronos.objectId, Property = "CollideWithObstacles", Value = false })
@@ -62,6 +63,7 @@ function mod.SummonNemesis(source, args)
 	end
 	
 	local nemesis = DeepCopyTable( EnemyData.NPC_Nemesis_01 )
+	nemesis.SpecialInteractGameStateRequirements = {}
 	nemesis.ObjectId = SpawnUnit({ Name = "NPC_Nemesis_01", Group = "Standing", DestinationId = AxeId, OffsetX = -625, OffsetY = 170, })
 	SetAlpha({ Id = nemesis.ObjectId, Fraction = 0, Duration = 0 })
 	wait(2)
@@ -236,6 +238,7 @@ function SetUpPlayerNemesis()
 
 	CurrentRun.Hero.Ammo["WeaponCast"] = 1
 	EquipWeapon({ DestinationId = CurrentRun.Hero.ObjectId, Name = "WeaponSprint" })
+
 end
 
 function SetUpReturnPlayerMelinoe()
@@ -375,11 +378,15 @@ ModUtil.Path.Wrap("EquipWeaponUpgrade", function(baseFunc, hero, args)
 				CurrentRun.Hero.RoomStartTime = nil
 				return
 			end
-			if GameState.WeaponsUnlocked.ChronosAspect then
-				mod.SummonNeoChronos(CurrentRun.Hero)
-			end
-			if GameState.WeaponsUnlocked.NemesisAspect then
-				thread(mod.SummonNemesis, CurrentRun.Hero)
+			if GameState.WorldUpgradesAdded.WorldUpgradeStormStop and (not GameState.ReachedTrueEnding ) then
+				if GameState.WeaponsUnlocked.ChronosAspect then
+					mod.SummonNeoChronos(CurrentRun.Hero)
+				end
+				if GameState.WeaponsUnlocked.NemesisAspect then
+					thread(mod.SummonNemesis, CurrentRun.Hero)
+				end
+			else
+				thread( InCombatTextArgs, { TargetId = CurrentRun.Hero.ObjectId, Text = "The Task Falls to Melinoë", PreDelay = 0.1, Duration = 3, Cooldown = 10.0 } )
 			end
 		end
 	end
@@ -853,7 +860,21 @@ end)
 
 --Add the custom requierment for Minor propecies
 modutil.mod.Path.Wrap("DoPatches", function( baseFunc) 
-	GameState.JarlUlsfarkRivalMelBetWon = GameState.JarlUlsfarkRivalMelBetWon or {}
+	if game.GameState ~= nil then
+		GameState.JarlUlsfarkRivalMelBetWon = GameState.JarlUlsfarkRivalMelBetWon or {}
+        -- #region Config automatic unlocks
+        if config.AutoUnlockEverything then
+            GameState.WorldUpgrades.WorldUpgradeWeaponUpgradeSystem = true
+            local AspectToUnlock = {"ChronosAspect","NemesisAspect"}
+            for _, upgradeName in ipairs ( AspectToUnlock ) do
+                if TraitData[upgradeName] then
+                    GameState.WeaponsUnlocked[upgradeName] = true
+                    UnlockWorldUpgrade( upgradeName )
+                end
+            end
+            print("MelinoeCallsForAid: Permanently unlocked all Characters !")
+        end
+    end
 	--if CurrentRun
 	return baseFunc()
 end)

@@ -1,5 +1,10 @@
-return {
-  version = 0;
+local config = {
   enabled = true;
-  message = 'Hello World!';
+  AutoUnlockEverything = false,
 }
+
+local configDesc = { 
+AutoUnlockEverything = "Warning not reversible for the save! Immidiatly unlock all characters and cosmetics of this mod.",
+}
+
+return config,configDesc
