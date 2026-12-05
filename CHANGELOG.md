@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Chronos and Nemesis can pet Ophis, the Zagreus Journey pet.
+
 ## [1.0.6] - 2026-11-30
 
 - Added a config option to immediately unlock Chronos and Nemesis
