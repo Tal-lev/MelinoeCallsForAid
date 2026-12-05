@@ -617,6 +617,17 @@ modutil.mod.Path.Wrap("HecatePolymorphClear", function(baseFunc, triggerArgs)
 	end
 end)
 
+--Clear Polymorph failsafe
+modutil.mod.Path.Wrap("DoWeaponShopPurchase", function(baseFunc, screen, button)
+	baseFunc(screen, button)
+	if button and button.Data and Contains({"ChronosAspect","NemesisAspect"} ,button.Data.Name) then
+		GameState.LastWeaponUpgradeName['WeaponStaffSwing'] = "BaseStaffAspect"
+		UseWeaponKit(WeaponData['WeaponStaffSwing'])
+		wait(0.1)
+	end
+end)
+
+
 
 --Interact
 --modutil.mod.Path.Wrap("SetAnimation",  function(baseFunc, args) 
@@ -867,10 +878,8 @@ modutil.mod.Path.Wrap("DoPatches", function( baseFunc)
             GameState.WorldUpgrades.WorldUpgradeWeaponUpgradeSystem = true
             local AspectToUnlock = {"ChronosAspect","NemesisAspect"}
             for _, upgradeName in ipairs ( AspectToUnlock ) do
-                if TraitData[upgradeName] then
-                    GameState.WeaponsUnlocked[upgradeName] = true
-                    UnlockWorldUpgrade( upgradeName )
-                end
+				GameState.WeaponsUnlocked[upgradeName] = true
+				UnlockWorldUpgrade( upgradeName )
             end
             print("MelinoeCallsForAid: Permanently unlocked all Characters !")
         end
@@ -1227,6 +1236,8 @@ function mod.SetupChronosAnimations()
 		Melinoe_Kneel_Start = "NPC_Chronos_Enlightened_Hover",
 		Melinoe_Kneel_End = "NPC_Chronos_Enlightened_Hover",
 		Melinoe_PetRaven = "Player_Chronos_Enlightened_Tag",
+		ModsNikkelMHadesBiomes_MelinoePetOphis =  "Player_Chronos_Enlightened_Tag",
+		ModsNikkelMHadesBiomes_MelinoePetOphisReturnToIdle =  "NPC_Chronos_Enlightened_Hover",
 
 		Melinoe_Hug_Start = "NPC_Chronos_Enlightened_Hover",
 		Melinoe_Hug_FireLoop = "NPC_Chronos_Enlightened_Hover",
@@ -1259,7 +1270,7 @@ function mod.SetupChronosAnimations()
 		MelinoeWalkStop = "NPC_Chronos_Enlightened_Move_Stop",
 
 		ZagreusInteractEquip = "Player_Chronos_Shadowed_Greeting",
-
+		
 		--Bats menus in Ephyra
 		Mel_Icon = "ChronosBatsMenu",
 		--"Enemy_Chronos_Knockdown_Frustrated",
@@ -1494,6 +1505,8 @@ function mod.SetupNemesisAnimations()
 		Melinoe_Kneel_Start = "Nemesis_Combat_Idle",
 		Melinoe_Kneel_End = "Nemesis_Combat_Idle",
 		Melinoe_PetRaven = "Nemesis_Combat_Idle",
+		ModsNikkelMHadesBiomes_MelinoePetOphis =  "Nemesis_Combat_Idle",
+		ModsNikkelMHadesBiomes_MelinoePetOphisReturnToIdle =  "Nemesis_Combat_Idle",
 
 		Melinoe_Hug_Start = "Nemesis_Combat_Idle",
 		Melinoe_Hug_FireLoop = "Nemesis_Combat_Idle",
@@ -1769,6 +1782,8 @@ function mod.UnequipChronosAnimations()
 		Melinoe_Kneel_Start = "NPC_Chronos_Enlightened_Hover",
 		Melinoe_Kneel_End = "NPC_Chronos_Enlightened_Hover",
 		Melinoe_PetRaven = "NPC_Chronos_Enlightened_Hover",
+		ModsNikkelMHadesBiomes_MelinoePetOphis =  "Nemesis_Combat_Idle",
+		ModsNikkelMHadesBiomes_MelinoePetOphisReturnToIdle =  "Nemesis_Combat_Idle",
 
 		Melinoe_Hug_Start = "NPC_Chronos_Enlightened_Hover",
 		Melinoe_Hug_FireLoop = "NPC_Chronos_Enlightened_Hover",
@@ -2912,5 +2927,6 @@ NemesisAspect = {
 }
 
 --OverwriteTableKeys( TraitSetData.Aspects.AxeRecoveryAspect, ChronosAspect)
+
 TraitData.ChronosAspect = ChronosAspect
 TraitData.NemesisAspect = NemesisAspect
