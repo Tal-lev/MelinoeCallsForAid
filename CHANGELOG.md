@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix: Purchasing Chronos or Nemesis Automatically equips them
 - Fix: Crash when a familiar gathers a resource through Favor of the gods - Favor of Circe when playing Chronos.
 - Fix: In Zagreus Journey Greece Staying as Nemesis/Chronos instead of Zagreus.
+- Fix: Staying as Nemesis/Chronos during Story cutscenes.
 
 ## [1.0.6] - 2026-11-30
 
