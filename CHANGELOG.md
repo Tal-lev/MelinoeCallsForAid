@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Chronos and Nemesis can pet Ophis, the Zagreus Journey pet.
 - Fix: Purchasing Chronos or Nemesis Automatically equips them
+- Fix: Crash when a familiar gathers a resource through Favor of the gods - Favor of Circe when playing Chronos.
 
 ## [1.0.6] - 2026-11-30
 
