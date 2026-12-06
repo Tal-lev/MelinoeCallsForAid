@@ -39,7 +39,7 @@ function mod.SummonNeoChronos( source, args )
 	if TableLength(GetIdsByType({ Name = "NPC_Chronos_02"})) >= 1 then 
 		return
 	end
-
+	
 	local chronos = DeepCopyTable( EnemyData.NPC_Chronos_02 )
 	chronos.SpecialInteractGameStateRequirements = {}
 	chronos.ObjectId = SpawnUnit({ Name = "NPC_Chronos_02", Group = "Standing", DestinationId = destId, OffsetX = -180, OffsetY = -120, })
@@ -51,7 +51,7 @@ function mod.SummonNeoChronos( source, args )
 
 	SetAlpha({ Id = chronos.ObjectId, Fraction = 1, Duration = 0.3 })
 	CreateAnimation({ Name = "ChronosTeleportFxFront", DestinationId = chronos.ObjectId })
-
+	GameState.LastWeaponUpgradeName['WeaponAxe'] = "AxeRecoveryAspect"
 end
 
 --Summon Nem in the training room
@@ -84,10 +84,13 @@ function mod.SummonNemesis(source, args)
 	wait(3)
 	SetAnimation({ Name = "PlayerNemesis_Hub_Idle", DestinationId = nemesis.ObjectId })
 	AngleTowardTarget({ Id = nemesis.ObjectId, DestinationId = 561032 })
-	
+	GameState.LastWeaponUpgradeName['WeaponStaffSwing'] = "BaseStaffAspect"
 end
 
 function SetUpPlayerChronos()
+	if mod.IsThisPlayableCutscene() then
+		return
+	end
 	LoadPackages({Name = "BiomeIHouse", IgnoreAssert = true })
 	LoadPackages({Name = "ChronosReformed_Azure", IgnoreAssert = true })
 	LoadPackages({Name = "ChronosReformed_Emerald", IgnoreAssert = true })
@@ -168,6 +171,9 @@ function SetUpPlayerChronos()
 end
 
 function SetUpPlayerNemesis()
+	if mod.IsThisPlayableCutscene() then
+		return
+	end
 	LoadPackages({Name = "Nemesis", IgnoreAssert = true })
 	LoadPackages({Name = "Nemesis_Color_Azure", IgnoreAssert = true })
 	LoadPackages({Name = "Nemesis_Color_Emerald", IgnoreAssert = true })
@@ -313,6 +319,16 @@ function SetUpReturnPlayerMelinoe()
 		CurrentRun.Hero.Ammo["WeaponCast"] = nil
 	end
 	EquipWeapon({ DestinationId = CurrentRun.Hero.ObjectId, Name = "WeaponSprint" })
+end
+
+function mod.IsThisPlayableCutscene()
+	if CurrentRun and CurrentRun.CurrentRoom and CurrentRun.CurrentRoom.Name then
+		if Contains({"I_DeathAreaRestored","E_Intro","E_Story01","Return01",
+		"Return02","Return03","Return04","Return05","Return06","I_PostBoss01"}, CurrentRun.CurrentRoom.Name) then
+			return true
+		end
+	end
+	return false
 end
 
 modutil.mod.Path.Wrap("SetupMap", function(base, source, args)
@@ -964,46 +980,6 @@ modutil.mod.Path.Wrap("HarvestStartPresentation",  function(baseFunc, source, ar
 		mod.ChronosHarvestStartPresentation( source, args, user )	
 	else
 		baseFunc(source, args, user)
-	end
-end)
-
-modutil.mod.Path.Wrap("FamiliarHarvestStartPresentation",  function(baseFunc, source, args, user) 
-	if HeroHasTrait("ChronosAspect") then
-		mod.ChronosFamiliarHarvestStartPresentation( source, args, user )
-	else
-		baseFunc(source, args, user)
-	end
-end)
-
-modutil.mod.Path.Wrap("FamiliarShovelStartPresentation",  function(baseFunc, source, args, user) 
-	if HeroHasTrait("ChronosAspect") then
-		mod.ChronosFamiliarShovelStartPresentation( source, args, user )
-	else
-		baseFunc(source, args, user)
-	end
-end)
-
-modutil.mod.Path.Wrap("FamiliarPickaxeStartPresentation",  function(baseFunc, source, args, user) 
-	if HeroHasTrait("ChronosAspect") then
-		mod.ChronosFamiliarPickaxeStartPresentation( source, args, user )	
-	else
-		baseFunc(source, args, user)
-	end
-end)
-
-modutil.mod.Path.Wrap("FamiliarExorcismStartPresentation",  function(baseFunc, source, args, user) 
-	if HeroHasTrait("ChronosAspect") then
-		mod.ChronosFamiliarExorcismStartPresentation( source, args, user )	
-	else
-		baseFunc(source, args, user)
-	end
-end)
-
-modutil.mod.Path.Wrap("FamiliarFishingPresentation",  function(baseFunc, fishingPoint) 
-	if HeroHasTrait("ChronosAspect") then
-		mod.ChronosFamiliarFishingPresentation( fishingPoint )	
-	else
-		baseFunc(fishingPoint)
 	end
 end)
 
