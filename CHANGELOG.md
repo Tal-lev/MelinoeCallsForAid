@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fix: Staying as Nemesis/Chronos during Story cutscenes.
 - Fix: Equipping Chronos/Nemesis when interacting with a weapon kit after playing a run with them.
 - Fix: Gifting Bath salts or Fishing baits to Nemesis in the PreRun room triggers the cut-scene in the wrong room.
+- Fix: A crash of RadialCast Hammer if the cast ends before all orbits are fired.
 
 ## [1.0.6] - 2026-11-30
 
