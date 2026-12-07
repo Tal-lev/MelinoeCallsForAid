@@ -64,6 +64,16 @@ function mod.SummonNemesis(source, args)
 	
 	local nemesis = DeepCopyTable( EnemyData.NPC_Nemesis_01 )
 	nemesis.SpecialInteractGameStateRequirements = {}
+	local ForbiddenTalks = {
+		"NemesisTaverna01","NemesisBathHouse01","NemesisBathHouse02","NemesisBathHouse03",
+		"NemesisBathHouseRepeatable01","NemesisBathHouseDecline01","NemesisFishingDecline01",
+		"NemesisFishing01","NemesisFishingRepeatable01"}
+	for _,value in pairs(ForbiddenTalks) do
+		if not nemesis.GiftTextLineSets[value].GameStateRequirements then
+			nemesis.GiftTextLineSets[value].GameStateRequirements = {}
+		end
+		table.insert(nemesis.GiftTextLineSets[value].GameStateRequirements, {PathTrue = { "CurrentHubRoom", "Name", "Hub_Main" }})
+	end
 	nemesis.ObjectId = SpawnUnit({ Name = "NPC_Nemesis_01", Group = "Standing", DestinationId = AxeId, OffsetX = -625, OffsetY = 170, })
 	SetAlpha({ Id = nemesis.ObjectId, Fraction = 0, Duration = 0 })
 	wait(2)
