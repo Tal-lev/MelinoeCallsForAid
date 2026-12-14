@@ -25,17 +25,21 @@ end
 
 function mod.ChronosRadialCast( triggerArgs, traitArgs )
     if triggerArgs and triggerArgs.WeaponName and triggerArgs.WeaponName == "WeaponCast" then
-        local projectileId1 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = CurrentRun.Hero.ObjectId, FireFromTarget = true })
+		local startLocation = GetLocation({ Id = CurrentRun.Hero.ObjectId })
+		local dropLocation = SpawnObstacle({ Name = "InvisibleTarget", LocationX = startLocation.X, LocationY = startLocation.Y  })
+        local projectileId1 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
         wait(0.3)
-        local projectileId2 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = CurrentRun.Hero.ObjectId, FireFromTarget = true })
+        local projectileId2 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
         wait(0.3)
-        local projectileId3 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = CurrentRun.Hero.ObjectId, FireFromTarget = true })
+        local projectileId3 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
         wait(0.3)
-        local projectileId4 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = CurrentRun.Hero.ObjectId, FireFromTarget = true })
+        local projectileId4 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
         wait(0.3)
-        local projectileId5 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = CurrentRun.Hero.ObjectId, FireFromTarget = true })
+        local projectileId5 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
         wait(0.3)
-        local projectileId6 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = CurrentRun.Hero.ObjectId, FireFromTarget = true })
+        local projectileId6 = CreateProjectileFromUnit({Name = "ChronosBoltOrbit1", Id = CurrentRun.Hero.ObjectId, DestinationId = dropLocation, FireFromTarget = true })
+		Destroy({ Id = dropLocation })    
+        wait(0.03)
     end
 end
 
