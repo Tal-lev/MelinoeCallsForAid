@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-14
+
 - Chronos and Nemesis can pet Ophis, the Zagreus Journey pet.
 - Fix: Purchasing Chronos or Nemesis Automatically equips them
 - Fix: Crash when a familiar gathers a resource through Favor of the gods - Favor of Circe when playing Chronos.
@@ -159,7 +161,8 @@ Other fixes and improvements:
 
 - First version of the mod!
 
-[unreleased]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.6...HEAD
+[unreleased]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.7...HEAD
+[1.0.7]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.6...1.0.7
 [1.0.6]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.5...1.0.6
 [1.0.5]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.4...1.0.5
 [1.0.4]: https://github.com/Tal-lev/MelinoeCallsForAid/compare/1.0.3...1.0.4
