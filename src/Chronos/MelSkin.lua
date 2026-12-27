@@ -186,4 +186,4 @@ local menuParams = {
     ZoomFraction = 0.8
 }
 
-melskin.RegisterCustomCharacter("Chronos", chronosDressData, dressOrder, isChronosActive, menuParams)
+melskin.RegisterCustomCharacter("Chronos", chronosDressData, dressOrder, isChronosActive, menuParams, "ChronosReformed_Mesh")

@@ -176,4 +176,4 @@ local menuParams = {
     ZoomFraction = 0.9
 }
 
-melskin.RegisterCustomCharacter("Nemesis", nemesisDressData, dressOrder, isNemesisActive, menuParams)
+melskin.RegisterCustomCharacter("Nemesis", nemesisDressData, dressOrder, isNemesisActive, menuParams,"Nemesis_Mesh")
