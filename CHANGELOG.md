@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Compatibility with MelSkin 1.27.0
+
 ## [1.0.7] - 2026-12-14
 
 - Chronos and Nemesis can pet Ophis, the Zagreus Journey pet.
